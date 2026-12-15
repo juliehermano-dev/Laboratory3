@@ -1,3 +1,4 @@
+
 package com.example.laboratory3.ui.components
 
 import android.content.res.Configuration
@@ -82,7 +83,7 @@ private fun KitTextFieldErrorPreview() {
     }
 }
 
-
+// STATUS CHIP PREVIEW
 @ThemePreviews
 @Composable
 private fun StatusChipPreview() {
@@ -92,9 +93,9 @@ private fun StatusChipPreview() {
                 modifier = Modifier.padding(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                StatusChip(status = "Pending")
-                StatusChip(status = "Active")
-                StatusChip(status = "Done")
+                StatusChip(status = Status.Pending)
+                StatusChip(status = Status.Active)
+                StatusChip(status = Status.Done)
             }
         }
     }
@@ -121,7 +122,7 @@ private fun KitCardCollapsedPreview() {
     }
 }
 
-
+// KIT CARD EXPANDED PREVIEW
 @ThemePreviews
 @Composable
 private fun KitCardExpandedPreview() {
@@ -133,7 +134,7 @@ private fun KitCardExpandedPreview() {
                 expanded = true,
                 onExpandedChange = {},
                 details = {
-                    Text("Name: Juan Dela Cruz")
+                    Text("Name: Julie Marie Hermano")
                     Text("Age: 25")
                     Text("Address: Cabuyao, Laguna")
                 }
