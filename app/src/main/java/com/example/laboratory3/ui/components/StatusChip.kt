@@ -1,4 +1,3 @@
-
 package com.example.laboratory3.ui.components
 
 import androidx.compose.animation.animateColorAsState
@@ -20,7 +19,7 @@ enum class Status {
 @Composable
 fun StatusChip(
     status: Status,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val target = when (status) {
         Status.Pending ->
@@ -35,22 +34,22 @@ fun StatusChip(
 
     val container by animateColorAsState(
         targetValue = target,
-        label = "chipColor"
+        label = "chipColor",
     )
 
     Surface(
         color = container,
         contentColor = contentColorFor(target),
         shape = CircleShape,
-        modifier = modifier
+        modifier = modifier,
     ) {
         Text(
             text = status.name,
             style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.padding(
                 horizontal = 12.dp,
-                vertical = 6.dp
-            )
+                vertical = 6.dp,
+            ),
         )
     }
 }

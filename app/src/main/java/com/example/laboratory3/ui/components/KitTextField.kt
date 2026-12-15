@@ -16,18 +16,19 @@ fun KitTextField(
     label: String,
     modifier: Modifier = Modifier,
     errorMessage: String? = null,
-    leadingIcon: ImageVector? = null
+    leadingIcon: ImageVector? = null,
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(label) },
-        leadingIcon = leadingIcon?.let { icon -> { Icon(icon, contentDescription =
-            null) } },
+        leadingIcon = leadingIcon?.let { icon ->
+            { Icon(icon, contentDescription = null) }
+        },
         isError = errorMessage != null,
         supportingText = errorMessage?.let { msg -> { Text(msg) } },
         singleLine = true,
         shape = MaterialTheme.shapes.small,
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
     )
 }
