@@ -1,13 +1,21 @@
+
 package com.example.laboratory3.ui.showcase
 
 import android.os.Build
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -30,10 +38,11 @@ import com.example.laboratory3.ui.components.StatusChip
 fun ComponentShowcaseScreen(
     useDynamic: Boolean,
     onDynamicChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
-    var expanded by rememberSaveable { mutableStateOf(value = false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
 
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -44,23 +53,46 @@ fun ComponentShowcaseScreen(
                 .padding(padding)
                 .padding(16.dp)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                "Component Kit",
-                style = MaterialTheme.typography.headlineMedium,
+                text = "Component Kit",
+                style = MaterialTheme.typography.headlineMedium
+            )
+
+            // KitSearchBar
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Search...") },
+                singleLine = true,
+                trailingIcon = {
+                    AnimatedVisibility(
+                        visible = searchQuery.isNotEmpty()
+                    ) {
+                        IconButton(
+                            onClick = { searchQuery = "" }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = "Clear search"
+                            )
+                        }
+                    }
+                }
             )
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Dynamic color",
-                    modifier = Modifier.weight(1f),
+                    text = "Dynamic color",
+                    modifier = Modifier.weight(1f)
                 )
 
                 Switch(
                     checked = useDynamic && dynamicSupported,
                     onCheckedChange = onDynamicChange,
-                    enabled = dynamicSupported,
+                    enabled = dynamicSupported
                 )
             }
 
@@ -72,18 +104,20 @@ fun ComponentShowcaseScreen(
                     "Maximum 20 characters"
                 } else {
                     null
-                },
+                }
             )
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 KitButton(
                     "Next status",
                     onClick = {
-                        val statuses = Status.entries
-                        status = statuses[(status.ordinal + 1) % statuses.size]
-                    },
+                        val statuses = Status.values()
+                        status = statuses[
+                            (status.ordinal + 1) % statuses.size
+                        ]
+                    }
                 )
 
                 KitButton(
@@ -91,7 +125,7 @@ fun ComponentShowcaseScreen(
                     onClick = {
                         status = Status.Pending
                     },
-                    style = KitButtonStyle.Outlined,
+                    style = KitButtonStyle.Outlined
                 )
             }
 
@@ -102,10 +136,10 @@ fun ComponentShowcaseScreen(
                 onExpandedChange = { expanded = it },
                 trailing = {
                     StatusChip(status)
-                },
+                }
             ) {
                 Text(
-                    "Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.",
+                    text = "Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme."
                 )
             }
         }
